@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Арабский язык: вводный урок (франко-арабица) — интерактивный тест</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f8f5f0;
+            font-family: 'Segoe UI', 'Tahoma', 'Roboto', system-ui, sans-serif;
+            line-height: 1.5;
+            color: #1e2a2f;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 32px;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            padding: 2rem 1.8rem;
+        }
+
+        h1, h2, h3 {
+            font-weight: 600;
+            letter-spacing: -0.3px;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            background: linear-gradient(135deg, #1e4b2e, #2c6e3c);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+            border-left: 6px solid #2c6e3c;
+            padding-left: 1rem;
+        }
+
+        h2 {
+            font-size: 1.7rem;
+            margin: 1.6rem 0 1rem 0;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid #e0cfb1;
+            color: #2d4a22;
+        }
+
+        h3 {
+            font-size: 1.3rem;
+            margin: 1rem 0 0.6rem 0;
+            color: #3a5e2f;
+        }
+
+        .badge {
+            background: #eef4e6;
+            border-radius: 40px;
+            padding: 0.3rem 0.9rem;
+            font-size: 0.8rem;
+            display: inline-block;
+            margin-bottom: 1rem;
+            color: #2a5c3e;
+        }
+
+        .note {
+            background: #fef7e0;
+            border-left: 5px solid #e3b87c;
+            padding: 0.8rem 1.2rem;
+            margin: 1rem 0;
+            border-radius: 20px;
+            font-size: 0.95rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+            margin: 1.2rem 0;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+            overflow-x: auto;
+            display: block;
+        }
+
+        th, td {
+            border: 1px solid #e2dbc9;
+            padding: 10px 6px;
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        th {
+            background-color: #f3efdf;
+            font-weight: 600;
+            color: #2e4822;
+        }
+
+        td {
+            background-color: #fffdf8;
+        }
+
+        .arabic-font {
+            font-family: 'Amiri', 'Scheherazade New', 'Traditional Arabic', 'Tahoma', serif;
+            font-size: 1.5rem;
+            font-weight: normal;
+            direction: rtl;
+        }
+
+        .franko {
+            font-family: 'Courier New', 'Fira Code', monospace;
+            font-weight: 600;
+            background: #f2efe6;
+            padding: 0.2rem 0.4rem;
+            border-radius: 12px;
+            font-size: 1rem;
+            letter-spacing: 0.3px;
+        }
+
+        .greeting-grid, .phrase-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .card {
+            background: #fefcf7;
+            border-radius: 24px;
+            padding: 1rem 1.2rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+            border: 1px solid #ece3d4;
+            transition: all 0.2s;
+        }
+
+        .card:hover {
+            border-color: #c7b58a;
+            background: #fffaf2;
+        }
+
+        .arabic-word {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #b45f2b;
+            margin-bottom: 0.3rem;
+        }
+
+        .translation {
+            font-size: 0.9rem;
+            color: #4d5a4a;
+            margin-top: 6px;
+        }
+
+        hr {
+            margin: 1.8rem 0;
+            border: 0;
+            height: 1px;
+            background: linear-gradient(to right, #e2cfaa, transparent);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 0.8rem;
+            color: #7f8c6d;
+            border-top: 1px solid #ede3cf;
+            padding-top: 1.5rem;
+        }
+
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin: 1rem 0;
+            background: #f2ecdf;
+            border-radius: 28px;
+            padding: 0.8rem 1.2rem;
+        }
+
+        .legend span {
+            font-weight: bold;
+            background: #fff;
+            padding: 0.2rem 0.6rem;
+            border-radius: 40px;
+            font-family: monospace;
+        }
+
+        /* === ИНТЕРАКТИВНЫЙ ТЕСТ (СТИЛЬ КАК В УРОКАХ 1-6) === */
+        .quiz-box {
+            background: white;
+            border-radius: 28px;
+            box-shadow: 0 10px 25px -8px rgba(0,0,0,0.1);
+            border: 1px solid #e2dbc9;
+            padding: 1.5rem;
+            margin: 2rem 0 1rem;
+        }
+        .tabs {
+            display: flex;
+            border-bottom: 2px solid #e2dbc9;
+            margin-bottom: 1.8rem;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        .tab-btn {
+            padding: 0.6rem 1.2rem;
+            font-weight: 600;
+            background: none;
+            border: none;
+            color: #6b5e4a;
+            font-size: 1rem;
+            cursor: pointer;
+            border-radius: 40px;
+            transition: all 0.2s;
+        }
+        .tab-btn.active {
+            background: #2c6e3c;
+            color: white;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+        .score {
+            font-weight: bold;
+            color: #2c6e3c;
+            font-size: 1.3rem;
+            background: #eef4e6;
+            padding: 0.2rem 1rem;
+            border-radius: 30px;
+        }
+        .progress-bar {
+            width: 100%;
+            background: #ede3cf;
+            height: 8px;
+            border-radius: 10px;
+            margin: 1rem 0 1.5rem;
+        }
+        .progress-fill {
+            background: #2c6e3c;
+            height: 8px;
+            border-radius: 10px;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        .question-area {
+            text-align: center;
+            margin: 1.5rem 0;
+        }
+        .instruction {
+            color: #7f6b47;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+        .question-text {
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: #1e2a2f;
+            background: #fefaf0;
+            display: inline-block;
+            padding: 0.5rem 1.2rem;
+            border-radius: 60px;
+        }
+        .question-text.arabic {
+            font-family: 'Amiri', 'Scheherazade New', serif;
+            direction: rtl;
+            font-size: 1.9rem;
+        }
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            margin: 1.5rem 0;
+        }
+        .option-btn {
+            width: 100%;
+            padding: 0.9rem 1rem;
+            border-radius: 60px;
+            border: 1.5px solid #e2dbc9;
+            background: #fefcf7;
+            text-align: center;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            touch-action: manipulation;
+        }
+        .option-btn.arabic-opt {
+            font-family: 'Amiri', 'Scheherazade New', serif;
+            font-size: 1.4rem;
+            direction: rtl;
+        }
+        .option-btn:hover {
+            background: #f3efe3;
+            border-color: #b59f6e;
+        }
+        .correct {
+            background: #dcfce7 !important;
+            border-color: #2c6e3c !important;
+            color: #14532d !important;
+        }
+        .wrong {
+            background: #fee2e2 !important;
+            border-color: #b91c1c !important;
+            color: #991b1b !important;
+            opacity: 0.8;
+        }
+        .feedback {
+            padding: 0.8rem;
+            border-radius: 40px;
+            text-align: center;
+            font-weight: 600;
+            margin: 1rem 0;
+            display: none;
+        }
+        .feedback.success {
+            background: #e0f2e0;
+            color: #1e4620;
+            display: block;
+        }
+        .feedback.error {
+            background: #ffe0db;
+            color: #a1220a;
+            display: block;
+        }
+        .next-btn {
+            background: #2c6e3c;
+            color: white;
+            padding: 0.8rem 1.2rem;
+            border-radius: 60px;
+            font-weight: bold;
+            border: none;
+            font-size: 1rem;
+            width: 100%;
+            cursor: pointer;
+            transition: 0.2s;
+            display: none;
+        }
+        .next-btn:hover {
+            background: #1e562e;
+        }
+        .result-screen {
+            text-align: center;
+            padding: 1.5rem;
+            display: none;
+        }
+        .restart-btn {
+            background: #2c6e3c;
+            color: white;
+            padding: 0.7rem 1.8rem;
+            border-radius: 60px;
+            font-weight: bold;
+            border: none;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 1.2rem;
+        }
+        @media (max-width: 700px) {
+            .container { padding: 1.2rem; }
+            td, th { padding: 6px 3px; font-size: 0.75rem; }
+            .arabic-font { font-size: 1.1rem; }
+            .question-text { font-size: 1.3rem; }
+            .option-btn { padding: 0.7rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>📖 арабский язык · первый урок</h1>
+    <div class="badge">🇷🇺 для русскоязычных · франко-арабица | phonetics: English letters</div>
+    <p style="margin-bottom: 1rem;">Добро пожаловать! В этом уроке все арабские слова записаны <strong>франко-арабским шрифтом</strong> (латиница + цифры). <br>Вы изучите буквы, приветствия, вопросы о себе и красивые фразы. <strong>Никаких английских слов</strong> — только объяснения на русском, а произношение передаётся английскими символами.</p>
+
+    <!-- ЛЕГЕНДА FRANKO -->
+    <div class="legend">
+        <strong>📌 Франко-ключ:</strong> 
+        <span>3 = ع (айн)</span> <span>7 = ح (ха)</span> <span>kh = خ</span> <span>gh = غ</span> <span>S = ص</span> <span>D = ض</span> 
+        <span>T = ط</span> <span>Z = ظ</span> <span>q = ق</span> <span>2 = ء / أ (хамза)</span> <span>aa / ā = долгий а</span>
+        <span>ou / ū = долгий у</span> <span>ee / ī = долгий и</span>
+    </div>
+
+    <!-- ========= РАЗДЕЛ А: БУКВЫ И ФОРМЫ ========= -->
+    <h2>🔤 А. Арабские буквы и их формы</h2>
+    <p>В арабском письме буквы меняют начертание в зависимости от позиции: <strong>изолированная, начальная, серединная, конечная</strong>. Ниже таблица всех 28 букв + хамза (2). <br> <em>Произношение описано с помощью английских звуков (English phonetic guide).</em></p>
+    <div id="alphabet-table" style="overflow-x: auto;">
+        <!-- Таблица сгенерируется через JS -->
+    </div>
+    <div class="note">
+        💡 <strong>Буквы, которых нет в английском:</strong> 3 (ع), 7 (ح), kh (خ), gh (غ), S (ص), D (ض), T (ط), Z (ظ), q (ق), 2 (ء). Они передают специфические звуки горла, нёба и эмфатические согласные.
+    </div>
+
+    <!-- ========= РАЗДЕЛ Б: ПРИВЕТСТВИЯ ========= -->
+    <h2>👋 Б. Приветствия и вежливые фразы</h2>
+    <div class="greeting-grid">
+        <div class="card"><div class="arabic-word">assalamu 3alaykumu</div><div class="translation">Мир вам (приветствие)</div></div>
+        <div class="card"><div class="arabic-word">wa 3alaykumu assalam</div><div class="translation">И вам мир (ответ)</div></div>
+        <div class="card"><div class="arabic-word">ahlan (ahlan wa sahlan)</div><div class="translation">Привет / Добро пожаловать</div></div>
+        <div class="card"><div class="arabic-word">mar7aban</div><div class="translation">Здравствуйте / Привет</div></div>
+        <div class="card"><div class="arabic-word">ma3a as-salama</div><div class="translation">До свидания (букв: с миром)</div></div>
+        <div class="card"><div class="arabic-word">saba7u al-khayr</div><div class="translation">Доброе утро</div></div>
+        <div class="card"><div class="arabic-word">laylatun sa3eeda / tosbe7 3ala khayr</div><div class="translation">Спокойной ночи</div></div>
+        <div class="card"><div class="arabic-word">ila al-liqa2</div><div class="translation">До скорой встречи</div></div>
+        <div class="card"><div class="arabic-word">tasharrafna</div><div class="translation">Приятно познакомиться</div></div>
+    </div>
+
+    <!-- ========= РАЗДЕЛ В: ВОПРОСЫ / САМОПРЕДСТАВЛЕНИЕ ========= -->
+    <h2>🗣️ В. Знакомство и вопросы о себе</h2>
+    <div style="display: flex; flex-wrap: wrap; gap: 1.2rem;">
+        <div style="flex: 1; min-width: 240px; background: #faf7ef; border-radius: 24px; padding: 1rem;">
+            <h3>📌 Как представиться</h3>
+            <p><span class="franko">ismi ...</span> — Меня зовут ...<br>
+            <span class="franko">ana ismi ...</span> — Я ... (меня зовут)<br>
+            <span class="franko">ma ismuka?</span> (м.р.) / <span class="franko">ma ismuki?</span> (ж.р.) — Как тебя зовут?<br>
+            <span class="franko">kam 3umruka?</span> (м.) / <span class="franko">kam 3umruki?</span> (ж.) — Сколько тебе лет?<br>
+            <span class="franko">3umri ... sanatan</span> — Мне ... лет.<br>
+            <span class="franko">min ayna anta?</span> (м.) / <span class="franko">min ayna anti?</span> (ж.) — Откуда ты?<br>
+            <span class="franko">ana min ...</span> — Я из ... (Россия: Rusya, Египет: maSr)</p>
+        </div>
+        <div style="flex: 1; min-width: 240px; background: #faf7ef; border-radius: 24px; padding: 1rem;">
+            <h3>🎯 Пример диалога</h3>
+            <p><strong>Ахмед:</strong> assalamu 3alaykum, ma ismuka? <br>
+            <strong>Анна:</strong> wa 3alaykum assalam, ismi Anna. wa anta? <br>
+            <strong>Ахмед:</strong> ismi Ahmed. kam 3umruki? <br>
+            <strong>Анна:</strong> 3umri 25 sanatan. min ayna anta? <br>
+            <strong>Ахмед:</strong> ana min maSr (Египет). tasharrafna! <br>
+            <strong>Анна:</strong> tasharrafna!</p>
+        </div>
+    </div>
+
+    <div class="note">
+        🧠 <strong>Полезные слова:</strong> ana = я, anta (ты м.р.), anti (ты ж.р.), na7nu = мы. Вопрос "сколько лет" — kam 3umr + окончание.
+    </div>
+
+    <!-- ========= РАЗДЕЛ Г: КРАСИВЫЕ ФРАЗЫ ========= -->
+    <h2>💚 Г. Красивые фразы</h2>
+    <div class="phrase-grid">
+        <div class="card"><div class="arabic-word">ana u7ibbu maSr</div><div class="translation">Я люблю Египет</div></div>
+        <div class="card"><div class="arabic-word">ana u7ibbu 2ailati</div><div class="translation">Я люблю мою семью</div></div>
+        <div class="card"><div class="arabic-word">ana ata3allamu al-3arabiya</div><div class="translation">Я изучаю арабский язык</div></div>
+        <div class="card"><div class="arabic-word">na7nu nata3allamu al-3arabiya</div><div class="translation">Мы изучаем арабский</div></div>
+    </div>
+
+    <hr>
+
+    <!-- === НОВЫЙ ИНТЕРАКТИВНЫЙ ТЕСТ (как в уроках 1-6) === -->
+    <div class="quiz-box">
+        <div class="tabs">
+            <button id="quizTabRuAr" class="tab-btn active">🇷🇺 Русский → 🇸🇦 Франко-арабский</button>
+            <button id="quizTabArRu" class="tab-btn">🇸🇦 Франко-арабский → 🇷🇺 Русский</button>
+        </div>
+        <div class="quiz-header">
+            <h3 style="margin:0;">📝 Тест по уроку</h3>
+            <div class="score">Счёт: <span id="quizScore">0</span> / <span id="totalQuizCount">0</span></div>
+        </div>
+        <div id="quizQuestionArea">
+            <div class="progress-bar"><div id="quizProgressFill" class="progress-fill"></div></div>
+            <div class="question-area">
+                <div class="instruction" id="quizInstruction">Как переводится:</div>
+                <div id="quizQuestionText" class="question-text"></div>
+            </div>
+            <div id="quizOptionsContainer" class="options-grid"></div>
+            <div id="quizFeedbackMsg" class="feedback"></div>
+            <button id="quizNextButton" class="next-btn">Следующий вопрос →</button>
+        </div>
+        <div id="quizResultScreen" class="result-screen">
+            <div style="font-size: 48px;">🌟</div>
+            <h3 style="margin: 12px 0;">Отлично!</h3>
+            <p>Вы проверили знание ключевых фраз вводного урока.</p>
+            <div id="quizFinalScore" style="font-size: 1.6rem; font-weight: bold; color: #2c6e3c; margin: 1rem 0;"></div>
+            <button id="quizRestartBtn" class="restart-btn">Пройти тест заново</button>
+        </div>
+    </div>
+
+    <footer>
+        📚 Урок подготовлен для русскоговорящих. Все фразы — только франко-арабским письмом. Повторяйте вслух, используя таблицу букв.
+    </footer>
+</div>
+
+<script>
+    // ОРИГИНАЛЬНАЯ ТАБЛИЦА АЛФАВИТА (не изменяем)
+    const lettersData = [
+        { name: "Алиф", iso: "ا", init: "ا", mid: "ا", fin: "ا", pron: "'a' like 'u' in 'but' / long 'aa'", franko: "a / aa" },
+        { name: "Ба", iso: "ب", init: "بـ", mid: "ـبـ", fin: "ـب", pron: "'b' as in 'boy'", franko: "b" },
+        { name: "Та", iso: "ت", init: "تـ", mid: "ـتـ", fin: "ـت", pron: "'t' as in 'table'", franko: "t" },
+        { name: "Са (са)", iso: "ث", init: "ثـ", mid: "ـثـ", fin: "ـث", pron: "unvoiced 'th' as in 'think'", franko: "th" },
+        { name: "Джим", iso: "ج", init: "جـ", mid: "ـجـ", fin: "ـج", pron: "'j' as in 'jam' (or g)", franko: "j" },
+        { name: "Ха (7)", iso: "ح", init: "حـ", mid: "ـحـ", fin: "ـح", pron: "strong 'h' from throat", franko: "7" },
+        { name: "Ха (kh)", iso: "خ", init: "خـ", mid: "ـخـ", fin: "ـخ", pron: "like 'ch' in loch (Scottish)", franko: "kh" },
+        { name: "Даль", iso: "د", init: "د", mid: "د", fin: "د", pron: "'d' as in 'door'", franko: "d" },
+        { name: "Заль", iso: "ذ", init: "ذ", mid: "ذ", fin: "ذ", pron: "voiced 'th' as in 'that'", franko: "dh / z" },
+        { name: "Ра", iso: "ر", init: "ر", mid: "ر", fin: "ر", pron: "rolled 'r' (similar to Spanish)", franko: "r" },
+        { name: "Зай", iso: "ز", init: "ز", mid: "ز", fin: "ز", pron: "'z' as in 'zero'", franko: "z" },
+        { name: "Син", iso: "س", init: "سـ", mid: "ـسـ", fin: "ـس", pron: "'s' as in 'sun'", franko: "s" },
+        { name: "Шин", iso: "ش", init: "شـ", mid: "ـشـ", fin: "ـش", pron: "'sh' as in 'ship'", franko: "sh" },
+        { name: "Сад (S)", iso: "ص", init: "صـ", mid: "ـصـ", fin: "ـص", pron: "emphatic 's' (deep)", franko: "S" },
+        { name: "Дад (D)", iso: "ض", init: "ضـ", mid: "ـضـ", fin: "ـض", pron: "emphatic 'd'", franko: "D" },
+        { name: "Та (T)", iso: "ط", init: "طـ", mid: "ـطـ", fin: "ـط", pron: "emphatic 't'", franko: "T" },
+        { name: "За (Z)", iso: "ظ", init: "ظـ", mid: "ـظـ", fin: "ـظ", pron: "emphatic 'dh'", franko: "Z" },
+        { name: "Айн (3)", iso: "ع", init: "عـ", mid: "ـعـ", fin: "ـع", pron: "guttural 'a' (voiced pharyngeal)", franko: "3" },
+        { name: "Гайн (gh)", iso: "غ", init: "غـ", mid: "ـغـ", fin: "ـغ", pron: "uvular 'r' like French 'r'", franko: "gh" },
+        { name: "Фа", iso: "ف", init: "فـ", mid: "ـفـ", fin: "ـف", pron: "'f' as in 'father'", franko: "f" },
+        { name: "Каф (q)", iso: "ق", init: "قـ", mid: "ـقـ", fin: "ـق", pron: "deep 'k' from uvula", franko: "q" },
+        { name: "Каф (к)", iso: "ك", init: "كـ", mid: "ـكـ", fin: "ـك", pron: "'k' as in 'kite'", franko: "k" },
+        { name: "Лям", iso: "ل", init: "لـ", mid: "ـلـ", fin: "ـل", pron: "'l' as in 'lamp'", franko: "l" },
+        { name: "Мим", iso: "م", init: "مـ", mid: "ـمـ", fin: "ـم", pron: "'m' as in 'mother'", franko: "m" },
+        { name: "Нун", iso: "ن", init: "نـ", mid: "ـنـ", fin: "ـن", pron: "'n' as in 'noon'", franko: "n" },
+        { name: "Ха (h)", iso: "ه", init: "هـ", mid: "ـهـ", fin: "ـه", pron: "light 'h' as in 'hello'", franko: "h" },
+        { name: "Вав", iso: "و", init: "و", mid: "و", fin: "و", pron: "'w' / long 'u'", franko: "w / uu" },
+        { name: "Я", iso: "ي", init: "يـ", mid: "ـيـ", fin: "ـي", pron: "'y' / long 'ee'", franko: "y / ii" },
+        { name: "Хамза (2)", iso: "ء", init: "أ", mid: "ـئـ", fin: "ـأ / ـئ", pron: "glottal stop (like the break in 'uh-oh')", franko: "2" }
+    ];
+    function buildAlphabetTable() {
+        const container = document.getElementById('alphabet-table');
+        if (!container) return;
+        let html = `<tr><thead><tr><th>Буква (название)</th><th>Изолированная</th><th>Начальная</th><th>Серединная</th><th>Конечная</th><th>Произношение (англ. описание)</th><th>Франко</th></tr></thead><tbody>`;
+        lettersData.forEach(letter => {
+            html += `<tr><td style="font-weight:600;">${letter.name}</td><td class="arabic-font">${letter.iso}</td><td class="arabic-font">${letter.init}</td><td class="arabic-font">${letter.mid}</td><td class="arabic-font">${letter.fin}</td><td style="font-size:0.85rem;">${letter.pron}</td><td><code>${letter.franko}</code></td></tr>`;
+        });
+        html += `</tbody></table><p style="margin-top: 6px;"><em>⚠️ Примечание: буквы, не соединяющиеся слева (ا، د، ذ، ر، ز، و) имеют одинаковые начальную/серединную форму.</em></p>`;
+        container.innerHTML = html;
+    }
+    buildAlphabetTable();
+
+    // ========= ИНТЕРАКТИВНЫЙ ТЕСТ НА ОСНОВЕ КОНТЕНТА УРОКА =========
+    // Данные взяты строго из разделов приветствий, вопросов и красивых фраз (без изменений)
+    const introQuizData = [
+        { ru: "Мир вам (приветствие)", ar: "assalamu 3alaykumu" },
+        { ru: "И вам мир (ответ)", ar: "wa 3alaykumu assalam" },
+        { ru: "Привет / Добро пожаловать", ar: "ahlan" },
+        { ru: "Здравствуйте / Привет", ar: "mar7aban" },
+        { ru: "До свидания", ar: "ma3a as-salama" },
+        { ru: "Доброе утро", ar: "saba7u al-khayr" },
+        { ru: "Спокойной ночи", ar: "laylatun sa3eeda" },
+        { ru: "До скорой встречи", ar: "ila al-liqa2" },
+        { ru: "Приятно познакомиться", ar: "tasharrafna" },
+        { ru: "Меня зовут ...", ar: "ismi" },
+        { ru: "Как тебя зовут? (муж.)", ar: "ma ismuka?" },
+        { ru: "Сколько тебе лет? (муж.)", ar: "kam 3umruka?" },
+        { ru: "Откуда ты? (муж.)", ar: "min ayna anta?" },
+        { ru: "Я из ...", ar: "ana min" },
+        { ru: "Я", ar: "ana" },
+        { ru: "ты (муж. род)", ar: "anta" },
+        { ru: "ты (жен. род)", ar: "anti" },
+        { ru: "мы", ar: "na7nu" },
+        { ru: "Я люблю Египет", ar: "ana u7ibbu maSr" },
+        { ru: "Я люблю мою семью", ar: "ana u7ibbu 2ailati" },
+        { ru: "Я изучаю арабский язык", ar: "ana ata3allamu al-3arabiya" },
+        { ru: "Мы изучаем арабский язык", ar: "na7nu nata3allamu al-3arabiya" }
+    ];
+
+    // DOM элементы теста
+    const tabRuAr = document.getElementById('quizTabRuAr');
+    const tabArRu = document.getElementById('quizTabArRu');
+    const scoreSpan = document.getElementById('quizScore');
+    const totalSpan = document.getElementById('totalQuizCount');
+    const progressFill = document.getElementById('quizProgressFill');
+    const questionTextDiv = document.getElementById('quizQuestionText');
+    const instructionSpan = document.getElementById('quizInstruction');
+    const optionsContainer = document.getElementById('quizOptionsContainer');
+    const feedbackMsg = document.getElementById('quizFeedbackMsg');
+    const nextBtn = document.getElementById('quizNextButton');
+    const questionAreaDiv = document.getElementById('quizQuestionArea');
+    const resultScreenDiv = document.getElementById('quizResultScreen');
+    const finalScoreSpan = document.getElementById('quizFinalScore');
+    const restartBtn = document.getElementById('quizRestartBtn');
+
+    let currentMode = 'ru-ar';   // 'ru-ar' или 'ar-ru'
+    let quizItems = [];
+    let currentIndex = 0;
+    let score = 0;
+    let isAnswered = false;
+    let autoTimer = null;
+    const totalItems = introQuizData.length;
+    totalSpan.innerText = totalItems;
+
+    function shuffleArray(arr) {
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+    }
+
+    function clearTimer() {
+        if (autoTimer) { clearTimeout(autoTimer); autoTimer = null; }
+    }
+
+    function resetQuiz() {
+        clearTimer();
+        quizItems = shuffleArray([...introQuizData]);
+        currentIndex = 0;
+        score = 0;
+        scoreSpan.innerText = score;
+        isAnswered = false;
+        questionAreaDiv.style.display = 'block';
+        resultScreenDiv.style.display = 'none';
+        loadQuestion();
+    }
+
+    function updateScoreUI() { scoreSpan.innerText = score; }
+
+    function loadQuestion() {
+        clearTimer();
+        isAnswered = false;
+        feedbackMsg.className = 'feedback';
+        feedbackMsg.style.display = 'none';
+        nextBtn.style.display = 'none';
+        const q = quizItems[currentIndex];
+        const percent = (currentIndex / totalItems) * 100;
+        progressFill.style.width = percent + '%';
+
+        if (currentMode === 'ru-ar') {
+            instructionSpan.innerText = 'Как переводится на франко-арабский?';
+            questionTextDiv.innerText = `"${q.ru}"`;
+            questionTextDiv.className = 'question-text';
+            generateOptions(q.ar, introQuizData, 'ru-ar');
+        } else {
+            instructionSpan.innerText = 'Что означает эта фраза?';
+            questionTextDiv.innerText = q.ar;
+            questionTextDiv.className = 'question-text arabic';
+            generateOptions(q.ru, introQuizData, 'ar-ru');
+        }
+    }
+
+    function generateOptions(correctValue, dataset, mode) {
+        let allValues = dataset.map(item => mode === 'ru-ar' ? item.ar : item.ru);
+        allValues = [...new Set(allValues)];
+        let distractorPool = allValues.filter(v => v !== correctValue);
+        let options = [correctValue];
+        while (options.length < 4 && distractorPool.length) {
+            const rand = Math.floor(Math.random() * distractorPool.length);
+            options.push(distractorPool.splice(rand, 1)[0]);
+        }
+        options = shuffleArray(options);
+        optionsContainer.innerHTML = '';
+        options.forEach(opt => {
+            const btn = document.createElement('button');
+            btn.className = 'option-btn';
+            if (mode === 'ru-ar') btn.classList.add('arabic-opt');
+            btn.innerText = opt;
+            btn.setAttribute('data-correct', correctValue);
+            btn.setAttribute('data-value', opt);
+            btn.addEventListener('click', onOptionClick);
+            optionsContainer.appendChild(btn);
+        });
+    }
+
+    function onOptionClick(e) {
+        if (isAnswered) return;
+        const btn = e.currentTarget;
+        const selected = btn.getAttribute('data-value');
+        const correct = btn.getAttribute('data-correct');
+        checkAnswer(selected, correct, btn);
+    }
+
+    function checkAnswer(selected, correct, btn) {
+        if (isAnswered) return;
+        if (selected === correct) {
+            isAnswered = true;
+            btn.classList.add('correct');
+            score++;
+            updateScoreUI();
+            feedbackMsg.innerText = '✅ Правильно! Отлично!';
+            feedbackMsg.className = 'feedback success';
+            feedbackMsg.style.display = 'block';
+            disableAllOptions();
+            autoTimer = setTimeout(() => nextQuestion(), 800);
+        } else {
+            btn.classList.add('wrong');
+            feedbackMsg.innerText = `❌ Неправильно. Правильный ответ: "${correct}". Переход через 2 сек.`;
+            feedbackMsg.className = 'feedback error';
+            feedbackMsg.style.display = 'block';
+            disableAllOptions();
+            autoTimer = setTimeout(() => nextQuestion(), 2000);
+        }
+    }
+
+    function disableAllOptions() {
+        const allBtns = document.querySelectorAll('#quizOptionsContainer .option-btn');
+        allBtns.forEach(btn => btn.disabled = true);
+    }
+
+    function nextQuestion() {
+        clearTimer();
+        currentIndex++;
+        if (currentIndex < totalItems) {
+            loadQuestion();
+        } else {
+            showResults();
+        }
+    }
+
+    function showResults() {
+        questionAreaDiv.style.display = 'none';
+        resultScreenDiv.style.display = 'block';
+        finalScoreSpan.innerText = `Ваш результат: ${score} из ${totalItems}`;
+    }
+
+    function switchMode(mode) {
+        clearTimer();
+        currentMode = mode;
+        if (mode === 'ru-ar') {
+            tabRuAr.classList.add('active');
+            tabArRu.classList.remove('active');
+        } else {
+            tabArRu.classList.add('active');
+            tabRuAr.classList.remove('active');
+        }
+        resetQuiz();
+    }
+
+    // Event listeners
+    tabRuAr.addEventListener('click', () => switchMode('ru-ar'));
+    tabArRu.addEventListener('click', () => switchMode('ar-ru'));
+    nextBtn.addEventListener('click', nextQuestion);
+    restartBtn.addEventListener('click', resetQuiz);
+
+    // Запуск теста
+    resetQuiz();
+</script>
+</body>
+</html>
